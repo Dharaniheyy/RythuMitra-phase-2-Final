@@ -38,8 +38,69 @@
 
 ---
 
+
 ## 3. Team Responsibilities
 * **Member 1 (Frontend):** Mobile UI, Telugu/Hindi/English toggle, voice listing, and voice reader.
 * **Member 2 (Backend & Database):** Flask server, database tables, order steps, and audit logs.
 * **Member 3 (Data & ML):** Government Mandi API, 7-day price prediction, and crop photo grading.
 * **Member 4 (Security & Testing):** Passwords, rate limits, OTP verification, and automated tests.
+
+
+---
+                        [ START: User Opens App ]
+                                   │
+                      [ Login / Role Authentication ]
+                                   │
+         ┌─────────────────────────┴─────────────────────────┐
+         ▼                                                   ▼
+   [ FARMER FLOW ]                                     [ BUYER FLOW ]
+         │                                                   │
+  1. Voice / Text Input                               1. Search Crops by
+     (<1 min crop listing)                               Distance & Commodity
+         │                                                   │
+  2. Photo Upload (Grading ML)                        2. View Nearby Listings &
+     [Grade A / Grade B]                                 Fair Price Guidance
+         │                                                   │
+  3. Fetch Live Mandi Rates                           3. Submit Offer Price
+     (data.gov.in API -> SQLite Cache)                       │
+         │                                                   ▼
+  4. View 7-Day Forecast & MAPE                       [ PRICE CHECK ENGINE ]
+         │                                                   │
+         └─────────────────────────┬─────────────────────────┘
+                                   ▼
+                      Is Offer >= Fair Price?
+                         /           \
+                 (No)   /             \   (Yes)
+                       ▼               ▼
+          [ Low-Offer Warning ]   [ Clean Offer ]
+                       \               /
+                        ▼             ▼
+                      [ Farmer Reviews Offer ]
+                                   │
+                            Accept Offer?
+                               /       \
+                       (No)   /         \   (Yes)
+                             ▼           ▼
+                      [ Rejected ]   [ Order Created: 'Accepted' ]
+                                                 │
+                                                 ▼
+                                     [ Stage: 'Picked Up' ]
+                                                 │
+                                                 ▼
+                                     [ Stage: 'Delivered' ]
+                                                 │
+                                                 ▼
+                                     [ Sandbox Payment (Razorpay) ]
+                                                 │
+                                                 ▼
+                                     [ Stage: 'Paid' + Receipt ]
+                                                 │
+                                                 ▼
+                                     [ Two-Way Rating System ]
+                                                 │
+                                                 ▼
+                                     [ Write to Audit Log (R4) ]
+                                                 │
+                                                 ▼
+                                              [ END ]
+
