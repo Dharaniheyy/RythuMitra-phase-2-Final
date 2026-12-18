@@ -47,60 +47,8 @@
 
 
 ---
-                        [ START: User Opens App ]
-                                   │
-                      [ Login / Role Authentication ]
-                                   │
-         ┌─────────────────────────┴─────────────────────────┐
-         ▼                                                   ▼
-   [ FARMER FLOW ]                                     [ BUYER FLOW ]
-         │                                                   │
-  1. Voice / Text Input                               1. Search Crops by
-     (<1 min crop listing)                               Distance & Commodity
-         │                                                   │
-  2. Photo Upload (Grading ML)                        2. View Nearby Listings &
-     [Grade A / Grade B]                                 Fair Price Guidance
-         │                                                   │
-  3. Fetch Live Mandi Rates                           3. Submit Offer Price
-     (data.gov.in API -> SQLite Cache)                       │
-         │                                                   ▼
-  4. View 7-Day Forecast & MAPE                       [ PRICE CHECK ENGINE ]
-         │                                                   │
-         └─────────────────────────┬─────────────────────────┘
-                                   ▼
-                      Is Offer >= Fair Price?
-                         /           \
-                 (No)   /             \   (Yes)
-                       ▼               ▼
-          [ Low-Offer Warning ]   [ Clean Offer ]
-                       \               /
-                        ▼             ▼
-                      [ Farmer Reviews Offer ]
-                                   │
-                            Accept Offer?
-                               /       \
-                       (No)   /         \   (Yes)
-                             ▼           ▼
-                      [ Rejected ]   [ Order Created: 'Accepted' ]
-                                                 │
-                                                 ▼
-                                     [ Stage: 'Picked Up' ]
-                                                 │
-                                                 ▼
-                                     [ Stage: 'Delivered' ]
-                                                 │
-                                                 ▼
-                                     [ Sandbox Payment (Razorpay) ]
-                                                 │
-                                                 ▼
-                                     [ Stage: 'Paid' + Receipt ]
-                                                 │
-                                                 ▼
-                                     [ Two-Way Rating System ]
-                                                 │
-                                                 ▼
-                                     [ Write to Audit Log (R4) ]
-                                                 │
-                                                 ▼
-                                              [ END ]
+
+<img width="475" height="1600" alt="WhatsApp Image 2026-12-18 at 9 51 34 PM" src="https://github.com/user-attachments/assets/42a12ef4-f4a6-45e7-9506-a6930a963f9f" />
+
+                       
 
