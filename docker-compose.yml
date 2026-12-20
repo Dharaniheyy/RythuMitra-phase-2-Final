@@ -1,0 +1,16 @@
+services:
+  rythumitra:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_GOV_API_KEY=${DATA_GOV_API_KEY:-}
+      - SESSION_SECRET=${SESSION_SECRET:-}
+    volumes:
+      - rythumitra_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  rythumitra_data:

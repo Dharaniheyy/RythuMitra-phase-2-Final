@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix RythuMitra (రైతుమిత్ర)",
+  "description": "Smart agricultural supply-chain platform connecting farmers, buyers, and market administrators with bilingual English/Telugu support, market price comparison, transport cost estimation, and net profit analysis.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
